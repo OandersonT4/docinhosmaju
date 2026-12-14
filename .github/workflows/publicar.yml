@@ -105,19 +105,57 @@ jobs:
           fi
           echo "Pasta do site: $DIR"
 
-      - name: ${{ inputs.modo == 'publicar' && 'Enviar arquivos' || 'Simular envio (nada é alterado)' }}
+      # Fora do ar (14/12/2026, pedido do Anderson): a variável SITE_FORA_DO_AR ("sim"), em Settings > Secrets and variables >
+      # Actions > Variables, é ligada e desligada pelo botão do painel do Holofote (Produção > Sites > Sites no ar), que depois
+      # roda este workflow em publicar. Ligada, toda página .html vira o aviso de docs/fora-do-ar.html antes do envio (nada é
+      # apagado na VPS). Desligada, sai o site normal da main. Vale também para quem rodar o "Publicar no site" à mão.
+      - name: ${{ vars.SITE_FORA_DO_AR == 'sim' && 'Site FORA DO AR (troca as páginas pelo aviso)' || 'Site no ar' }}
+        env:
+          FORA: ${{ vars.SITE_FORA_DO_AR }}
+        run: |
+          if [ "$FORA" != "sim" ]; then echo "Site no ar: vai o conteúdo normal da main."; exit 0; fi
+          test -s docs/fora-do-ar.html || { echo "::error::Falta docs/fora-do-ar.html"; exit 1; }
+          find . -name '*.html' -not -path './.git/*' -not -path './docs/*' -print -exec cp docs/fora-do-ar.html {} \;
+          echo "::notice::Site fora do ar: todas as páginas viraram o aviso."
+
+      - name: Simular envio (nada é alterado)
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
           VPS_PORT: ${{ secrets.VPS_PORT }}
           VPS_DIR: ${{ secrets.VPS_DIR }}
-          MODO: ${{ inputs.modo }}
+        run: |
+          DIR="${VPS_DIR:-/var/www/docinhosmaju}"
+          echo "SIMULAÇÃO (sempre antes do envio). Arquivos que mudam (>f = novo ou alterado, cd = pasta nova):"
+          rsync -rlz --checksum --itemize-changes --chmod=D755,F644 --exclude-from=.deployignore --dry-run -e "ssh -i ~/.ssh/deploy -p ${VPS_PORT:-22}" ./ "$VPS_USER@$VPS_HOST:$DIR/"
+
+      - name: Enviar arquivos
+        if: inputs.modo == 'publicar'
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_DIR: ${{ secrets.VPS_DIR }}
         run: |
           DIR="${VPS_DIR:-/var/www/docinhosmaju}"
           FLAGS="-rlz --checksum --itemize-changes --chmod=D755,F644 --exclude-from=.deployignore"
-          if [ "$MODO" != "publicar" ]; then FLAGS="$FLAGS --dry-run"; echo "SIMULAÇÃO: nada será enviado."; fi
-          echo "Arquivos que mudam (>f = arquivo novo ou alterado, cd = pasta nova). Arquivos iguais não aparecem:"
+          echo "Enviando:"
           rsync $FLAGS -e "ssh -i ~/.ssh/deploy -p ${VPS_PORT:-22}" ./ "$VPS_USER@$VPS_HOST:$DIR/"
+
+      - name: Conferir o site no ar
+        if: inputs.modo == 'publicar'
+        env:
+          FORA: ${{ vars.SITE_FORA_DO_AR }}
+        run: |
+          sleep 3
+          pagina=$(curl -sL --max-time 20 "https://docinhosmaju.com.br/?conferir=$GITHUB_RUN_ID")
+          if [ "$FORA" = "sim" ]; then
+            echo "$pagina" | grep -q "temporariamente fora do ar" || { echo "::error::O site ainda não mostra o aviso de fora do ar."; exit 1; }
+            echo "Conferido: o site mostra o aviso de fora do ar."
+          else
+            echo "$pagina" | grep -q "temporariamente fora do ar" && { echo "::error::O site ainda mostra o aviso de fora do ar."; exit 1; }
+            echo "Conferido: o site está no ar."
+          fi
 
       - name: Limpar chave
         if: always()
