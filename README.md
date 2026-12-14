@@ -1,5 +1,12 @@
 # Doce Maju
 
+## Fora do ar (desde 31/12/2026)
+
+Pedido do Anderson (14/12/2026): o site sai do ar em 31/12/2026 e as cobranças foram suspensas até o cliente pedir para voltar (e pagar).
+Todas as páginas HTML viraram um aviso "Este site está temporariamente fora do ar" (`noindex`); imagens, CSS e JS continuam no
+repositório e na VPS (o envio nunca apaga). **Para voltar ao ar:** reverta o commit "Fora do ar" (`git revert <commit>`) num PR,
+junte na `main` e rode "Publicar no site" (simular, depois publicar).
+
 Site estático de docinhosmaju.com.br (HTML/CSS/JavaScript, sem build).
 
 ## Páginas (abas)

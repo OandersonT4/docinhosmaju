@@ -3,165 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design system | Doce Maju</title>
-  <meta name="description" content="Cores, fontes e componentes do site da Doce Maju.">
-  <meta name="theme-color" content="#5B5BD6">
-  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="apple-mobile-web-app-title" content="Doce Maju">
-  <meta name="application-name" content="Doce Maju">
-  <link rel="canonical" href="https://docinhosmaju.com.br/design/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Design system | Doce Maju">
-  <meta property="og:description" content="Cores, fontes e componentes do site da Doce Maju.">
-  <meta property="og:url" content="https://docinhosmaju.com.br/design/">
-  <meta property="og:image" content="https://docinhosmaju.com.br/assets/img/og.jpg?v=2">
-  <script>document.documentElement.classList.add('js')</script>
-  <link rel="preload" href="/assets/fontes/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fontes/poppins-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/fontes/fontes.css?v=1">
-  <link rel="stylesheet" href="/assets/estilo.css?v=12">
   <meta name="robots" content="noindex">
+  <title>Doce Maju · site fora do ar</title>
+  <link rel="icon" href="/assets/img/favicon.png">
+  <style>
+    html,body{margin:0;height:100%}
+    body{display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;
+      background:#2B2552;color:#FFFFFF;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+    main{max-width:28rem}
+    h1{font-size:1.6rem;line-height:1.2;margin:0 0 .5rem}
+    p{margin:0;opacity:.85}
+  </style>
 </head>
 <body>
-
-<header class="topo">
-  <div class="faixa topo-linha">
-    <a class="marca" href="/" aria-label="Doce Maju, início"><img src="/assets/img/logo-pequena.png" alt="" width="40" height="40">Doce Maju</a>
-    <nav class="abas" aria-label="Páginas">
-        <a class="aba" href="/">Início</a>
-        <a class="aba" href="/bolos/">Bolos</a>
-        <a class="aba" href="/brigadeiros/">Brigadeiros</a>
-        <a class="aba" href="/tortas/">Tortas</a>
-        <a class="aba" href="/geladinhos/">Geladinhos</a>
-        <a class="aba" href="/como-pedir/">Como pedir</a>
-    </nav>
-    <a class="botao botao-pequeno" href="/#cardapio">Fazer pedido</a>
-  </div>
-</header>
-
-<main>
-
-  <section class="secao-topo">
-    <div class="faixa">
-      <p class="rotulo">Design system</p>
-      <h1>Peças da <em>Doce Maju.</em></h1>
-      <p class="apoio">Cores, fontes e componentes do site. Tudo vem de <code>/assets/estilo.css</code>: mude um token lá e o site inteiro acompanha.</p>
-    </div>
-  </section>
-
-  <section class="secao" style="padding-top:0">
-    <div class="faixa" style="display:grid;gap:48px">
-
-      <div>
-        <h2>Cores</h2>
-        <div class="grade-cartoes" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px">
-        <div class="cartao cartao-claro" style="gap:6px;padding:12px">
-          <div style="height:72px;border-radius:12px;background:#5B5BD6;border:1px solid var(--cor-linha)"></div>
-          <strong>#5B5BD6</strong><code style="font-size:.8rem">--cor-violeta</code><span class="preco-nota">Principal: botões e destaques</span>
-        </div>
-        <div class="cartao cartao-claro" style="gap:6px;padding:12px">
-          <div style="height:72px;border-radius:12px;background:#F49AC1;border:1px solid var(--cor-linha)"></div>
-          <strong>#F49AC1</strong><code style="font-size:.8rem">--cor-rosa</code><span class="preco-nota">Acento sobre fundo escuro</span>
-        </div>
-        <div class="cartao cartao-claro" style="gap:6px;padding:12px">
-          <div style="height:72px;border-radius:12px;background:#2B2552;border:1px solid var(--cor-linha)"></div>
-          <strong>#2B2552</strong><code style="font-size:.8rem">--cor-roxo</code><span class="preco-nota">Textos e fundo escuro</span>
-        </div>
-        <div class="cartao cartao-claro" style="gap:6px;padding:12px">
-          <div style="height:72px;border-radius:12px;background:#F4F0FD;border:1px solid var(--cor-linha)"></div>
-          <strong>#F4F0FD</strong><code style="font-size:.8rem">--cor-lilas</code><span class="preco-nota">Fundo claro principal</span>
-        </div>
-        <div class="cartao cartao-claro" style="gap:6px;padding:12px">
-          <div style="height:72px;border-radius:12px;background:#E1D9F7;border:1px solid var(--cor-linha)"></div>
-          <strong>#E1D9F7</strong><code style="font-size:.8rem">--cor-linha</code><span class="preco-nota">Linhas finas</span>
-        </div>
-        <div class="cartao cartao-claro" style="gap:6px;padding:12px">
-          <div style="height:72px;border-radius:12px;background:#FBE3EE;border:1px solid var(--cor-linha)"></div>
-          <strong>#FBE3EE</strong><code style="font-size:.8rem">--cor-rosa-claro</code><span class="preco-nota">Fundo alternativo</span>
-        </div>
-        <div class="cartao cartao-claro" style="gap:6px;padding:12px">
-          <div style="height:72px;border-radius:12px;background:#D9C8EC;border:1px solid var(--cor-linha)"></div>
-          <strong>#D9C8EC</strong><code style="font-size:.8rem">--cor-lilas-logo</code><span class="preco-nota">Círculo da logo</span>
-        </div>
-        <div class="cartao cartao-claro" style="gap:6px;padding:12px">
-          <div style="height:72px;border-radius:12px;background:#25D366;border:1px solid var(--cor-linha)"></div>
-          <strong>#25D366</strong><code style="font-size:.8rem">--cor-whats</code><span class="preco-nota">Só nos botões do WhatsApp</span>
-        </div>
-        </div>
-      </div>
-
-      <div>
-        <h2>Fontes</h2>
-        <div class="cartao cartao-claro">
-          <p class="marca" style="font-size:2.4rem">Doce Maju</p><span class="preco-nota">Pacifico · nome da marca</span>
-          <h1 style="margin:8px 0 0">Título Poppins <em>com destaque Lora.</em></h1><span class="preco-nota">Poppins ExtraBold, espaçamento -3% · palavra de destaque em Lora Itálico</span>
-          <p class="rotulo" style="margin-top:12px">Rótulo em maiúsculas</p>
-          <p class="apoio" style="margin:0">Texto de apoio em Poppins Medium.</p>
-        </div>
-      </div>
-
-      <div>
-        <h2>Botões</h2>
-        <div class="acoes" style="margin-top:16px">
-          <a class="botao" href="#">Botão principal →</a>
-          <a class="botao botao-contorno" href="#">Contorno</a>
-          <a class="botao botao-rosa" href="#">Rosa</a>
-          <a class="botao botao-whats" href="#">WhatsApp</a>
-          <a class="botao botao-pequeno" href="#">Pequeno</a>
-          <button class="botao" disabled>Desativado</button>
-        </div>
-      </div>
-
-      <div>
-        <h2>Abas, selo e preço</h2>
-        <nav class="abas" style="margin:16px 0">
-          <a class="aba" aria-current="page" href="#">Ativa</a><a class="aba" href="#">Normal</a><a class="aba" href="#">Outra</a>
-        </nav>
-        <p><span class="selo">Novo</span> <span class="selo">Feito pela Maju</span></p>
-        <p class="preco"><span class="preco-grande">R$ 12</span> <span class="preco-nota">o potinho</span></p>
-      </div>
-
-      <div>
-        <h2>Cartões</h2>
-        <div class="grade-cartoes">
-          <article class="cartao cartao-claro"><div class="foto"><img src="/assets/img/bolos.jpg?v=3" alt="Bolo de fatia de chocolate no potinho" width="960" height="720" loading="lazy"></div><p class="rotulo">Claro</p><h3>Cartão <em>claro</em></h3></article>
-          <article class="cartao cartao-rosa"><div class="foto"><img src="/assets/img/brigadeiros.jpg?v=3" alt="Caixinha aberta com 4 brigadeiros" width="960" height="720" loading="lazy"></div><p class="rotulo">Rosa</p><h3>Cartão <em>rosa</em></h3></article>
-          <article class="cartao cartao-escuro"><div class="foto"><img src="/assets/img/geladinhos.jpg?v=4" alt="Geladinhos de morango, maracujá, chocolate e pedacinho do céu" width="960" height="720" loading="lazy"></div><p class="rotulo">Escuro</p><h3>Cartão <em>escuro</em></h3><p class="preco"><span class="preco-grande">R$ 5</span></p></article>
-        </div>
-      </div>
-
-      <div>
-        <h2>Item com contador</h2>
-        <ul class="itens" style="max-width:420px;margin-top:16px">
-          <li class="item"><span>Sabor</span><span class="contador"><button type="button">−</button><output>0</output><button type="button">+</button></span></li>
-          <li class="item escolhido"><span>Sabor escolhido</span><span class="contador"><button type="button">−</button><output>2</output><button type="button">+</button></span></li>
-        </ul>
-      </div>
-
-      <div>
-        <h2>Passos e contato</h2>
-        <ol class="passos"><li><strong>1</strong><span>Passo numerado.</span></li><li><strong>2</strong><span>Outro passo.</span></li></ol>
-        <div class="contato"><div><p class="rotulo">Rótulo</p><p class="numero">37 99876-5591</p></div><a class="botao" href="#">Ação →</a></div>
-      </div>
-
-    </div>
-  </section>
-
-</main>
-
-<footer class="rodape">
-  <div class="faixa rodape-grade">
-    <p class="marca">Doce Maju</p>
-    <p>
-      <a href="https://wa.me/5537998765591" target="_blank" rel="noopener">WhatsApp 37 99876-5591</a> ·
-      <a href="https://instagram.com/docinhoss_maju" target="_blank" rel="noopener">@docinhoss_maju</a>
-    </p>
-  </div>
-</footer>
-
-
-<script src="/assets/atualizar.js?v=1" data-fundo="#2B2552" data-texto="#FFFFFF" data-botao="#5B5BD6" data-borda="rgba(255,255,255,.18)" defer></script>
+  <main>
+    <h1>Doce Maju</h1>
+    <p>Este site está temporariamente fora do ar.</p>
+  </main>
 </body>
 </html>
