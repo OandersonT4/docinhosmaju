@@ -1,11 +1,12 @@
 # Doce Maju
 
-## Fora do ar (desde 31/12/2026)
+## Tirar do ar e pôr no ar (desde 14/12/2026)
 
-Pedido do Anderson (14/12/2026): o site sai do ar em 31/12/2026 e as cobranças foram suspensas até o cliente pedir para voltar (e pagar).
-Todas as páginas HTML viraram um aviso "Este site está temporariamente fora do ar" (`noindex`); imagens, CSS e JS continuam no
-repositório e na VPS (o envio nunca apaga). **Para voltar ao ar:** reverta o commit "Fora do ar" (`git revert <commit>`) num PR,
-junte na `main` e rode "Publicar no site" (simular, depois publicar).
+Botão no painel do Holofote: **Produção › Sites › Sites no ar**. Ele liga ou desliga a variável `SITE_FORA_DO_AR` (valor `sim`) em
+Settings › Secrets and variables › Actions › Variables e roda o "Publicar no site" em publicar. Com ela ligada, toda página `.html`
+vira o aviso de `docs/fora-do-ar.html` ("Este site está temporariamente fora do ar", `noindex`) antes do envio; desligada, sai o
+site normal da `main`. O código da `main` não muda, e quem rodar o "Publicar no site" à mão também respeita a variável.
+O workflow sempre simula antes de enviar, nunca apaga nada da VPS e no fim confere no ar se o aviso aparece (ou sumiu).
 
 Site estático de docinhosmaju.com.br (HTML/CSS/JavaScript, sem build).
 
